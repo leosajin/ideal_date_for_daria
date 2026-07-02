@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#150b22" />
+  <title>Твое идеальное свидание</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="animated-bg" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app-shell">
+    <section id="startPage" class="page page-center is-active">
+      <div class="glass-card hero-card intro-pop">
+        <div class="small-glow">для тебя</div>
+        <h1 class="hero-title">Твое идеальное свидание</h1>
+        <p class="hero-text delay-1">
+          Привет, Дашуль! Я готов к тому чтобы начать реализовывать твое идеальное свидание! А ты?
+        </p>
+        <button class="main-btn delay-2" id="readyBtn">Я готова</button>
+      </div>
+    </section>
+
+    <section id="storyPage" class="page page-center">
+      <div class="glass-card story-card">
+        <div class="typing-list" id="storyList"></div>
+        <button class="main-btn story-next-btn" id="storyNextBtn">Дальше</button>
+      </div>
+    </section>
+
+    <section id="mainPage" class="page page-scroll">
+      <div class="top-spacer"></div>
+      <div class="glass-card main-card">
+        <p class="main-lead" id="mainLead"></p>
+        <div class="progress-line" id="progressLine">Просмотрено: 0 / 0</div>
+        <p class="send-hint unlock-hint">Кнопка перехода дальше появится здесь после того, как ты откроешь и посмотришь все варианты.</p>
+      </div>
+
+      <div class="glass-card final-card" id="finalBlock">
+        <p>
+          Ты посмотрела все варианты, которые я подготовил. Теперь можно перейти дальше и рассказать, каким ты видишь своё идеальное свидание, если я вдруг что-то не угадал или не учёл.
+        </p>
+        <button class="main-btn" id="goWishBtn">Дальше к пожеланиям</button>
+        <p class="send-hint">После этого будет маленький опрос про дорогу, еду, напитки, фильмы, дресс-код, музыку и настроение свидания.</p>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="bottom-spacer"></div>
+    </section>
+
+    <section id="detailPage" class="page page-scroll">
+      <div class="top-spacer"></div>
+      <button class="back-btn" id="backBtn">← Назад к вариантам</button>
+      <article class="glass-card detail-card" id="detailContent"></article>
+      <div class="bottom-spacer"></div>
+    </section>
+
+
+
+    <section id="wishPage" class="page page-scroll">
+      <div class="top-spacer"></div>
+      <button class="back-btn" id="wishBackBtn">← Назад к вариантам</button>
+      <div class="glass-card wish-card">
+        <div class="survey-topline">важные пожелания</div>
+        <h2 class="survey-title">А теперь самое главное</h2>
+        <p>
+          Конечно, это хорошо, что я предложил тебе варианты и постарался всё продумать. Но мне правда важно учесть именно твои желания, а не просто угадать за тебя.
+        </p>
+        <p>
+          Поэтому если я вдруг не попал в настроение, забыл что-то важное или ты видишь своё идеальное свидание совсем по-другому — расскажи мне об этом здесь. Можно написать всё: место, атмосферу, мелочи, мечты, что хочется и чего точно не хочется.
+        </p>
+        <textarea id="wishText" placeholder="Напиши, каким ты видишь своё идеальное свидание... Например: куда хочется, какая атмосфера, что важно, чего лучше избежать, какие маленькие детали сделать обязательно."></textarea>
+        <button class="main-btn" id="goSurveyBtn">Дальше к маленькому опросу</button>
+      </div>
+      <div class="bottom-spacer"></div>
+    </section>
+
+    <section id="surveyPage" class="page page-scroll">
+      <div class="top-spacer"></div>
+      <button class="back-btn" id="surveyBackBtn">← Назад</button>
+      <div class="glass-card survey-card">
+        <div class="survey-topline" id="surveyCounter"></div>
+        <h2 class="survey-title" id="surveyTitle"></h2>
+        <p class="survey-text" id="surveyText"></p>
+      </div>
+      <div class="survey-grid" id="surveyGrid"></div>
+      <div class="glass-card survey-note-card">
+        <p id="surveyNotePrompt"></p>
+        <textarea id="surveyNote" placeholder="Можно написать свой вариант или любые важные детали..."></textarea>
+        <button class="main-btn" id="surveyNextBtn">Дальше</button>
+        <p class="send-hint" id="sendHint"></p>
+      </div>
+      <div class="bottom-spacer"></div>
+    </section>
+
+    <section id="reviewPage" class="page page-scroll">
+      <div class="top-spacer"></div>
+      <button class="back-btn" id="reviewBackBtn">← Назад к опросу</button>
+      <div class="glass-card review-card">
+        <div class="survey-topline">проверка</div>
+        <h2 class="survey-title">Давай всё перепроверим</h2>
+        <p>Перед отправкой я собрал всё, что ты выбрала и написала. Посмотри, всё ли выглядит правильно.</p>
+      </div>
+      <div id="reviewContent" class="review-content"></div>
+      <div class="glass-card review-card">
+        <button class="main-btn" id="goEndingBtn">Всё верно, дальше</button>
+      </div>
+      <div class="bottom-spacer"></div>
+    </section>
+
+    <section id="endingPage" class="page page-center">
+      <div class="glass-card ending-card intro-pop">
+        <div class="small-glow">почти готово</div>
+        <h2 class="ending-title">Анкета закончена 💌</h2>
+        <p>
+          Спасибо тебе за ответы. Теперь я максимально постараюсь исполнить все твои пожелания, все твои маленькие и большие мечты и сделать для тебя самый идеальный день.
+        </p>
+        <p>
+          Я хочу, чтобы ты была под впечатлением, улыбалась, чувствовала себя самой любимой и самой счастливой.
+        </p>
+        <p class="signature">Твой самый любимый и навечно твой, Леонид.
+          Я тебя очень сильно люблю!
+        </p>
+        <button class="main-btn" id="finalSendBtn">Отправить</button>
+        <p class="send-hint" id="finalSendHint"></p>
+      </div>
+    </section>
+  </main>
+
+
+  <div class="copy-modal" id="copyModal" aria-hidden="true">
+    <div class="copy-modal-backdrop"></div>
+    <div class="copy-modal-card" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+      <div class="small-glow">готово</div>
+      <h2 id="copyModalTitle">Ответы скопированы 💌</h2>
+      <p id="copyModalText">Теперь можно зайти в любой чат со мной, нажать «Вставить» и отправить мне ответы. Ответы очистятся только после кнопки «Пройти заново».</p>
+      <div class="manual-copy-box" id="manualCopyBox">
+        <label for="manualCopyText">Текст для ручного копирования:</label>
+        <textarea id="manualCopyText" readonly></textarea>
+      </div>
+      <div class="copy-modal-actions">
+        <button class="main-btn" id="copyModalClose">Понятно</button>
+        <button class="ghost-btn" id="copyModalRestart">Пройти заново</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=telegram11"></script>
+</body>
+</html>
